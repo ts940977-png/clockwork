@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "clockwork:block/echo_machine",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "clockwork:block/echo_machine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "clockwork:block/echo_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "clockwork:block/echo_machine",
+      "y": 270
+    }
+  }
+}

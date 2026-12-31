@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "C": {
+      "item": "clockwork:clockwork_cog"
+    }
+  },
+  "result": {
+    "id": "clockwork:punch_tape",
+    "count": 1
+  }
+}

@@ -3,13 +3,12 @@ package dev.clockwork;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 public class JetpackItem extends ArmorItem implements Charged {
     public JetpackItem(Properties properties) {
-        super(ArmorMaterials.IRON, ArmorItem.Type.CHESTPLATE, properties);
+        super(ModArmor.JETPACK, ArmorItem.Type.CHESTPLATE, properties);
     }
 
     @Override

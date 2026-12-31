@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BEB",
+    "MCM",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "M": {
+      "item": "clockwork:clockwork_mechanism"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "S": {
+      "item": "clockwork:brass_spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:echo_machine",
+    "count": 1
+  }
+}

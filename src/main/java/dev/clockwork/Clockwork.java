@@ -6,6 +6,7 @@ import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -98,6 +99,26 @@ public class Clockwork {
             () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.LAUNCHER));
     public static final DeferredItem<GadgetItem> WATERING_CAN = ITEMS.register("watering_can",
             () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.WATERING_CAN));
+    public static final DeferredItem<ArmorItem> BRASS_HELMET = ITEMS.register("brass_helmet",
+            () -> new ArmorItem(ModArmor.BRASS, ArmorItem.Type.HELMET,
+                    new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(22))));
+    public static final DeferredItem<ArmorItem> BRASS_CHESTPLATE = ITEMS.register("brass_chestplate",
+            () -> new ArmorItem(ModArmor.BRASS, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(22))));
+    public static final DeferredItem<ArmorItem> BRASS_LEGGINGS = ITEMS.register("brass_leggings",
+            () -> new ArmorItem(ModArmor.BRASS, ArmorItem.Type.LEGGINGS,
+                    new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(22))));
+    public static final DeferredItem<ArmorItem> BRASS_BOOTS = ITEMS.register("brass_boots",
+            () -> new ArmorItem(ModArmor.BRASS, ArmorItem.Type.BOOTS,
+                    new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(22))));
+    public static final DeferredItem<ArmorItem> CHRONO_HELMET = ITEMS.register("chrono_helmet",
+            () -> new ArmorItem(ModArmor.CHRONO, ArmorItem.Type.HELMET,
+                    new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(22))));
+    public static final DeferredItem<TapeItem> TAPE = ITEMS.register("punch_tape",
+            () -> new TapeItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredBlock<EchoBlock> ECHO = BLOCKS.register("echo_machine",
+            () -> new EchoBlock(BlockBehaviour.Properties.of().strength(2f, 6f).noOcclusion()));
+    public static final DeferredItem<BlockItem> ECHO_ITEM = ITEMS.registerSimpleBlockItem(ECHO);
     public static final DeferredItem<Item> COG = ITEMS.registerSimpleItem("clockwork_cog");
     public static final DeferredItem<Item> MECHANISM = ITEMS.registerSimpleItem("clockwork_mechanism");
 
@@ -114,6 +135,10 @@ public class Clockwork {
             BLOCK_ENTITIES.register("accumulator",
                     () -> BlockEntityType.Builder.of(AccumulatorBlockEntity::new, ACCUMULATOR.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EchoBlockEntity>> ECHO_BE =
+            BLOCK_ENTITIES.register("echo_machine",
+                    () -> BlockEntityType.Builder.of(EchoBlockEntity::new, ECHO.get()).build(null));
+
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
 
@@ -126,6 +151,8 @@ public class Clockwork {
                     out.accept(ACCUMULATOR_ITEM.get());
                     out.accept(COG.get());
                     out.accept(MECHANISM.get());
+                    for (var item : List.of(ECHO_ITEM, CHRONO_HELMET, TAPE, BRASS_HELMET, BRASS_CHESTPLATE,
+                            BRASS_LEGGINGS, BRASS_BOOTS)) out.accept(item.get());
                     for (var item : List.of(SPRING, BRASS_SPRING, CELL, JETPACK, DRILL, SAW_AXE, SCYTHE, HOOK,
                             GOGGLES, BOOTS, MAGNET, WRENCH, WATCH,
                             HAMMER, EXCAVATOR, BLADE, UMBRELLA, BREATHER, EXTINGUISHER, FEEDER, ANKLET, SCANNER, BLOWER, LAUNCHER, WATERING_CAN)) {
@@ -139,6 +166,11 @@ public class Clockwork {
 
     public Clockwork(IEventBus bus) {
         TABS.register(bus);
+        ModArmor.MATERIALS.register(bus);
+        NeoForge.EVENT_BUS.addListener(EchoRecorder::onBreak);
+        NeoForge.EVENT_BUS.addListener(EchoRecorder::onPlace);
+        NeoForge.EVENT_BUS.addListener(EchoRecorder::onUse);
+        NeoForge.EVENT_BUS.addListener(EchoRecorder::onTouchGhost);
         bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
                 .playToServer(ThrustPayload.TYPE, ThrustPayload.CODEC, ThrustPayload::handle));
         NeoForge.EVENT_BUS.addListener(Clockwork::onFall);
@@ -153,6 +185,7 @@ public class Clockwork {
         event.enqueueWork(() -> {
             BlockStressValues.IMPACTS.register(WINDER.get(), () -> 4.0);
             BlockStressValues.IMPACTS.register(ACCUMULATOR.get(), () -> 8.0);
+            BlockStressValues.IMPACTS.register(ECHO.get(), () -> 16.0);
         });
     }
 

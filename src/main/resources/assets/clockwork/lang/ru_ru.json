@@ -58,5 +58,21 @@
   "item.clockwork.watering_can": "Заводная лейка",
   "item.clockwork.watering_can.desc": "ПКМ по грядке: растения растут",
   "item.clockwork.scanner.found": "%s: %s %s %s",
-  "item.clockwork.scanner.none": "Руды рядом нет"
+  "item.clockwork.scanner.none": "Руды рядом нет",
+  "item.clockwork.brass_helmet": "Латунный шлем",
+  "item.clockwork.brass_chestplate": "Латунный нагрудник",
+  "item.clockwork.brass_leggings": "Латунные поножи",
+  "item.clockwork.brass_boots": "Латунные ботинки",
+  "item.clockwork.chrono_helmet": "Хроношлем",
+  "item.clockwork.punch_tape": "Перфолента",
+  "block.clockwork.echo_machine.helmet": "Сначала наденьте хроношлем",
+  "block.clockwork.echo_machine.started": "Запись пошла. Нажмите по машине ещё раз, чтобы закончить",
+  "block.clockwork.echo_machine.stopped": "Запись готова. Подайте вращение",
+  "block.clockwork.echo_machine.busy": "Машина занята записью",
+  "block.clockwork.echo_machine.loaded": "Лента загружена",
+  "block.clockwork.echo_machine.copied": "Запись перенесена на ленту",
+  "block.clockwork.echo_machine.empty": "Записывать на ленту пока нечего",
+  "block.clockwork.echo_machine": "Эхо-машина",
+  "item.clockwork.punch_tape.full": "Записана. ПКМ по эхо-машине",
+  "item.clockwork.punch_tape.empty": "Пустая. ПКМ по эхо-машине копирует запись"
 }

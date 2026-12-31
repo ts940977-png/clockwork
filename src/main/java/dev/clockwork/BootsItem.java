@@ -8,14 +8,13 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 public class BootsItem extends ArmorItem implements Charged {
     public BootsItem(Properties properties) {
-        super(ArmorMaterials.IRON, ArmorItem.Type.BOOTS, properties);
+        super(ModArmor.BOOTS, ArmorItem.Type.BOOTS, properties);
     }
 
     @Override

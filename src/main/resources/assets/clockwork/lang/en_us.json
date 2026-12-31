@@ -58,5 +58,21 @@
   "item.clockwork.watering_can": "Clockwork Watering Can",
   "item.clockwork.watering_can.desc": "Use on crops to grow",
   "item.clockwork.scanner.found": "%s at %s %s %s",
-  "item.clockwork.scanner.none": "No ore nearby"
+  "item.clockwork.scanner.none": "No ore nearby",
+  "item.clockwork.brass_helmet": "Brass Helmet",
+  "item.clockwork.brass_chestplate": "Brass Chestplate",
+  "item.clockwork.brass_leggings": "Brass Leggings",
+  "item.clockwork.brass_boots": "Brass Boots",
+  "item.clockwork.chrono_helmet": "Chrono Helmet",
+  "item.clockwork.punch_tape": "Punch Tape",
+  "block.clockwork.echo_machine.helmet": "Wear the Chrono Helmet first",
+  "block.clockwork.echo_machine.started": "Recording. Click again to stop",
+  "block.clockwork.echo_machine.stopped": "Recorded. Supply rotation",
+  "block.clockwork.echo_machine.busy": "Machine is recording",
+  "block.clockwork.echo_machine.loaded": "Tape loaded",
+  "block.clockwork.echo_machine.copied": "Copied to tape",
+  "block.clockwork.echo_machine.empty": "Nothing to copy",
+  "block.clockwork.echo_machine": "Echo Machine",
+  "item.clockwork.punch_tape.full": "Recorded. Use on an Echo Machine",
+  "item.clockwork.punch_tape.empty": "Blank. Use on an Echo Machine to copy"
 }
