@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AA ",
+    "ACP",
+    "AA "
+  ],
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "clockwork:clockwork_cog"
+    },
+    "P": {
+      "item": "clockwork:brass_spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:blower",
+    "count": 1
+  }
+}

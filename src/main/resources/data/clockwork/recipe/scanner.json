@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "BMB",
+    " P "
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "M": {
+      "item": "clockwork:clockwork_mechanism"
+    },
+    "P": {
+      "item": "clockwork:spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:scanner",
+    "count": 1
+  }
+}

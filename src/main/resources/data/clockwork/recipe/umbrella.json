@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    " I ",
+    " P "
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "clockwork:spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:umbrella",
+    "count": 1
+  }
+}

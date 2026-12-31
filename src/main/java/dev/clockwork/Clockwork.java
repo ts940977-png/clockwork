@@ -74,6 +74,30 @@ public class Clockwork {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> HOME =
             COMPONENTS.register("home", () -> DataComponentType.<GlobalPos>builder()
                     .persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC).build());
+    public static final DeferredItem<HammerItem> HAMMER = ITEMS.register("hammer",
+            () -> new HammerItem(new Item.Properties()));
+    public static final DeferredItem<ExcavatorItem> EXCAVATOR = ITEMS.register("excavator",
+            () -> new ExcavatorItem(new Item.Properties()));
+    public static final DeferredItem<BladeItem> BLADE = ITEMS.register("blade",
+            () -> new BladeItem(new Item.Properties()));
+    public static final DeferredItem<GadgetItem> UMBRELLA = ITEMS.register("umbrella",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.UMBRELLA));
+    public static final DeferredItem<GadgetItem> BREATHER = ITEMS.register("breather",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.BREATHER));
+    public static final DeferredItem<GadgetItem> EXTINGUISHER = ITEMS.register("extinguisher",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.EXTINGUISHER));
+    public static final DeferredItem<GadgetItem> FEEDER = ITEMS.register("feeder",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.FEEDER));
+    public static final DeferredItem<GadgetItem> ANKLET = ITEMS.register("anklet",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.ANKLET));
+    public static final DeferredItem<GadgetItem> SCANNER = ITEMS.register("scanner",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.SCANNER));
+    public static final DeferredItem<GadgetItem> BLOWER = ITEMS.register("blower",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.BLOWER));
+    public static final DeferredItem<GadgetItem> LAUNCHER = ITEMS.register("launcher",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.LAUNCHER));
+    public static final DeferredItem<GadgetItem> WATERING_CAN = ITEMS.register("watering_can",
+            () -> new GadgetItem(new Item.Properties().stacksTo(1), GadgetItem.Kind.WATERING_CAN));
     public static final DeferredItem<Item> COG = ITEMS.registerSimpleItem("clockwork_cog");
     public static final DeferredItem<Item> MECHANISM = ITEMS.registerSimpleItem("clockwork_mechanism");
 
@@ -103,7 +127,8 @@ public class Clockwork {
                     out.accept(COG.get());
                     out.accept(MECHANISM.get());
                     for (var item : List.of(SPRING, BRASS_SPRING, CELL, JETPACK, DRILL, SAW_AXE, SCYTHE, HOOK,
-                            GOGGLES, BOOTS, MAGNET, WRENCH, WATCH)) {
+                            GOGGLES, BOOTS, MAGNET, WRENCH, WATCH,
+                            HAMMER, EXCAVATOR, BLADE, UMBRELLA, BREATHER, EXTINGUISHER, FEEDER, ANKLET, SCANNER, BLOWER, LAUNCHER, WATERING_CAN)) {
                         out.accept(item.get());
                         ItemStack full = new ItemStack(item.get());
                         Charged.set(full, ((Charged) item.get()).capacity());

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CLC",
+    "P P"
+  ],
+  "key": {
+    "C": {
+      "item": "clockwork:clockwork_cog"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "P": {
+      "item": "clockwork:spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:anklet",
+    "count": 1
+  }
+}
