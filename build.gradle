@@ -7,7 +7,6 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 repositories {
     maven { url = 'https://maven.createmod.net' }
-    maven { url = 'https://maven.ithundxr.dev/mirror' }
 }
 
 neoForge {
@@ -21,5 +20,4 @@ dependencies {
     implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}") { transitive = false }
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
     runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
-    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 }
