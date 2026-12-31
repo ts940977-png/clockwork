@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BPB",
+    "PCP",
+    "BMB"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "P": {
+      "item": "clockwork:brass_spring"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    },
+    "M": {
+      "item": "clockwork:clockwork_mechanism"
+    }
+  },
+  "result": {
+    "id": "clockwork:accumulator",
+    "count": 1
+  }
+}

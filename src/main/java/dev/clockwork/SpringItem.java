@@ -12,22 +12,23 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
-public class SpringItem extends Item {
-    public static final int MAX = 1000;
-    private static final int COST = 100;
+public class SpringItem extends Item implements Charged {
+    private final int capacity;
 
-    public SpringItem(Properties properties) { super(properties); }
-
-    public static int charge(ItemStack stack) {
-        return stack.getOrDefault(Clockwork.CHARGE.get(), 0);
+    public SpringItem(Properties properties, int capacity) {
+        super(properties);
+        this.capacity = capacity;
     }
+
+    @Override
+    public int capacity() { return capacity; }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (charge(stack) < COST) return InteractionResultHolder.fail(stack);
+        if (Charged.get(stack) < 100) return InteractionResultHolder.fail(stack);
         if (!level.isClientSide) {
-            stack.set(Clockwork.CHARGE.get(), charge(stack) - COST);
+            Charged.set(stack, Charged.get(stack) - 100);
             player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 200, 1));
             player.getCooldowns().addCooldown(this, 200);
         }
@@ -38,13 +39,18 @@ public class SpringItem extends Item {
     public boolean isBarVisible(ItemStack stack) { return true; }
 
     @Override
-    public int getBarWidth(ItemStack stack) { return Math.round(13f * charge(stack) / MAX); }
+    public int getBarWidth(ItemStack stack) { return Charged.barWidth(stack); }
 
     @Override
     public int getBarColor(ItemStack stack) { return 0xE0B040; }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.clockwork.spring.charge", charge(stack), MAX));
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        Charged.tooltip(stack, lines);
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || !newStack.is(oldStack.getItem());
     }
 }

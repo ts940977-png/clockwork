@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "clockwork:block/accumulator",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "clockwork:block/accumulator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "clockwork:block/accumulator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "clockwork:block/accumulator",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BMB",
+    "PCP",
+    "F F"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "M": {
+      "item": "clockwork:clockwork_mechanism"
+    },
+    "P": {
+      "item": "clockwork:brass_spring"
+    },
+    "C": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "result": {
+    "id": "clockwork:jetpack",
+    "count": 1
+  }
+}

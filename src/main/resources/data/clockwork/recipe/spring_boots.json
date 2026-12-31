@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CBC",
+    "P P"
+  ],
+  "key": {
+    "C": {
+      "item": "clockwork:clockwork_cog"
+    },
+    "B": {
+      "item": "minecraft:iron_boots"
+    },
+    "P": {
+      "item": "clockwork:spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:spring_boots",
+    "count": 1
+  }
+}

@@ -1,5 +1,21 @@
 {
   "block.clockwork.winder": "Заводной станок",
   "item.clockwork.spring": "Заводная пружина",
-  "item.clockwork.spring.charge": "Заряд: %s / %s"
+  "item.clockwork.brass_spring": "Латунная пружина",
+  "item.clockwork.brass_spring.desc": "Ёмкая пружина. ПКМ: Спешка II",
+  "item.clockwork.spring.desc": "ПКМ: Спешка II",
+  "item.clockwork.jetpack": "Заводной джетпак",
+  "item.clockwork.jetpack.desc": "Пробел: взлёт. Shift в воздухе: плавный спуск",
+  "item.clockwork.drill": "Заводной бур",
+  "item.clockwork.drill.desc": "Быстро копает, пока есть заряд",
+  "item.clockwork.spring_boots": "Пружинные сапоги",
+  "item.clockwork.spring_boots.desc": "Высокий прыжок и защита от падения",
+  "item.clockwork.magnet": "Заводной магнит",
+  "item.clockwork.magnet.desc": "Притягивает предметы. Shift отключает",
+  "item.clockwork.charge": "Заряд: %s / %s",
+  "item.clockwork.clockwork_cog": "Часовая шестерня",
+  "item.clockwork.clockwork_mechanism": "Часовой механизм",
+  "block.clockwork.accumulator": "Пружинный аккумулятор",
+  "block.clockwork.accumulator.energy": "Энергия: %s / %s",
+  "itemGroup.clockwork": "Заводная мастерская"
 }

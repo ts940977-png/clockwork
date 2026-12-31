@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R I",
+    "M M",
+    " M "
+  ],
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "clockwork:clockwork_cog"
+    }
+  },
+  "result": {
+    "id": "clockwork:magnet",
+    "count": 1
+  }
+}

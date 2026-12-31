@@ -24,10 +24,11 @@ public class WinderBlockEntity extends KineticBlockEntity {
     public void tick() {
         super.tick();
         if (level == null || level.isClientSide || spring.isEmpty() || isOverStressed()) return;
-        int charge = SpringItem.charge(spring);
+        if (!(spring.getItem() instanceof SpringItem item)) return;
+        int charge = Charged.get(spring);
         int speed = (int) Math.abs(getSpeed());
-        if (speed == 0 || charge >= SpringItem.MAX || level.getGameTime() % 10 != 0) return;
-        spring.set(Clockwork.CHARGE.get(), Math.min(SpringItem.MAX, charge + Math.max(1, speed / 8)));
+        if (speed == 0 || charge >= item.capacity() || level.getGameTime() % 10 != 0) return;
+        Charged.set(spring, charge + Math.max(1, speed / 8));
         setChanged();
     }
 

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CBC",
+    "BRB",
+    "CBC"
+  ],
+  "key": {
+    "C": {
+      "item": "clockwork:clockwork_cog"
+    },
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "id": "clockwork:clockwork_mechanism",
+    "count": 1
+  }
+}

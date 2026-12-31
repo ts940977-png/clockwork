@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "BSB",
+    " B "
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "S": {
+      "item": "clockwork:spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:brass_spring",
+    "count": 1
+  }
+}

@@ -1,5 +1,21 @@
 {
   "block.clockwork.winder": "Winder",
   "item.clockwork.spring": "Wind-up Spring",
-  "item.clockwork.spring.charge": "Charge: %s / %s"
+  "item.clockwork.brass_spring": "Brass Spring",
+  "item.clockwork.brass_spring.desc": "Right-click: Haste II",
+  "item.clockwork.spring.desc": "Right-click: Haste II",
+  "item.clockwork.jetpack": "Clockwork Jetpack",
+  "item.clockwork.jetpack.desc": "Jump: fly. Sneak midair: slow fall",
+  "item.clockwork.drill": "Clockwork Drill",
+  "item.clockwork.drill.desc": "Mines fast while charged",
+  "item.clockwork.spring_boots": "Spring Boots",
+  "item.clockwork.spring_boots.desc": "High jump, no fall damage",
+  "item.clockwork.magnet": "Clockwork Magnet",
+  "item.clockwork.magnet.desc": "Pulls items. Sneak to pause",
+  "item.clockwork.charge": "Charge: %s / %s",
+  "item.clockwork.clockwork_cog": "Clockwork Cog",
+  "item.clockwork.clockwork_mechanism": "Clockwork Mechanism",
+  "block.clockwork.accumulator": "Spring Accumulator",
+  "block.clockwork.accumulator.energy": "Energy: %s / %s",
+  "itemGroup.clockwork": "Clockwork Workshop"
 }

@@ -31,7 +31,7 @@ public class WinderBlock extends HorizontalKineticBlock implements IBE<WinderBlo
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!held.is(Clockwork.SPRING.get()))
+        if (!(held.getItem() instanceof SpringItem))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (!(level.getBlockEntity(pos) instanceof WinderBlockEntity winder) || !winder.spring.isEmpty())
             return ItemInteractionResult.FAIL;

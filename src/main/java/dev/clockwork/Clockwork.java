@@ -6,7 +6,14 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTabs;
+import java.util.List;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -14,7 +21,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -39,30 +45,77 @@ public class Clockwork {
             () -> new WinderBlock(BlockBehaviour.Properties.of().strength(2f, 6f).noOcclusion()));
 
     public static final DeferredItem<SpringItem> SPRING = ITEMS.register("spring",
-            () -> new SpringItem(new Item.Properties().stacksTo(1)));
+            () -> new SpringItem(new Item.Properties().stacksTo(1), 1000));
+    public static final DeferredItem<SpringItem> BRASS_SPRING = ITEMS.register("brass_spring",
+            () -> new SpringItem(new Item.Properties().stacksTo(1), 3000));
+    public static final DeferredItem<JetpackItem> JETPACK = ITEMS.register("jetpack",
+            () -> new JetpackItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<DrillItem> DRILL = ITEMS.register("drill",
+            () -> new DrillItem(new Item.Properties()));
+    public static final DeferredItem<BootsItem> BOOTS = ITEMS.register("spring_boots",
+            () -> new BootsItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<MagnetItem> MAGNET = ITEMS.register("magnet",
+            () -> new MagnetItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> COG = ITEMS.registerSimpleItem("clockwork_cog");
+    public static final DeferredItem<Item> MECHANISM = ITEMS.registerSimpleItem("clockwork_mechanism");
+
+    public static final DeferredBlock<AccumulatorBlock> ACCUMULATOR = BLOCKS.register("accumulator",
+            () -> new AccumulatorBlock(BlockBehaviour.Properties.of().strength(2f, 6f).noOcclusion()));
+    public static final DeferredItem<BlockItem> ACCUMULATOR_ITEM = ITEMS.registerSimpleBlockItem(ACCUMULATOR);
     public static final DeferredItem<BlockItem> WINDER_ITEM = ITEMS.registerSimpleBlockItem(WINDER);
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<WinderBlockEntity>> WINDER_BE =
             BLOCK_ENTITIES.register("winder",
                     () -> BlockEntityType.Builder.of(WinderBlockEntity::new, WINDER.get()).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AccumulatorBlockEntity>> ACCUMULATOR_BE =
+            BLOCK_ENTITIES.register("accumulator",
+                    () -> BlockEntityType.Builder.of(AccumulatorBlockEntity::new, ACCUMULATOR.get()).build(null));
+
+    private static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
+
+    static {
+        TABS.register("main", () -> CreativeModeTab.builder()
+                .title(Component.translatable("itemGroup.clockwork"))
+                .icon(() -> new ItemStack(JETPACK.get()))
+                .displayItems((params, out) -> {
+                    out.accept(WINDER_ITEM.get());
+                    out.accept(ACCUMULATOR_ITEM.get());
+                    out.accept(COG.get());
+                    out.accept(MECHANISM.get());
+                    for (var item : List.of(SPRING, BRASS_SPRING, JETPACK, DRILL, BOOTS, MAGNET)) {
+                        out.accept(item.get());
+                        ItemStack full = new ItemStack(item.get());
+                        Charged.set(full, ((Charged) item.get()).capacity());
+                        out.accept(full);
+                    }
+                }).build());
+    }
+
     public Clockwork(IEventBus bus) {
+        TABS.register(bus);
+        bus.addListener((RegisterPayloadHandlersEvent event) -> event.registrar("1")
+                .playToServer(ThrustPayload.TYPE, ThrustPayload.CODEC, ThrustPayload::handle));
+        NeoForge.EVENT_BUS.addListener(Clockwork::onFall);
         BLOCKS.register(bus);
         ITEMS.register(bus);
         BLOCK_ENTITIES.register(bus);
         COMPONENTS.register(bus);
         bus.addListener(this::setup);
-        bus.addListener(this::creativeTab);
     }
 
     private void setup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> BlockStressValues.IMPACTS.register(WINDER.get(), () -> 4.0));
+        event.enqueueWork(() -> {
+            BlockStressValues.IMPACTS.register(WINDER.get(), () -> 4.0);
+            BlockStressValues.IMPACTS.register(ACCUMULATOR.get(), () -> 8.0);
+        });
     }
 
-    private void creativeTab(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.REDSTONE_BLOCKS) {
-            event.accept(WINDER_ITEM.get());
-            event.accept(SPRING.get());
-        }
+    private static void onFall(LivingFallEvent event) {
+        ItemStack boots = event.getEntity().getItemBySlot(EquipmentSlot.FEET);
+        if (!(boots.getItem() instanceof BootsItem) || Charged.get(boots) == 0 || event.getDistance() <= 3) return;
+        if (!event.getEntity().level().isClientSide) Charged.set(boots, Charged.get(boots) - 10);
+        event.setCanceled(true);
     }
 }
