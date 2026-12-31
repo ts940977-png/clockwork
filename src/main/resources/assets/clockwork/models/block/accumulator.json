@@ -1,12 +1,12 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "particle": "clockwork:block/accumulator_side",
-    "north": "clockwork:block/accumulator_front",
-    "south": "clockwork:block/accumulator_front",
-    "east": "clockwork:block/accumulator_side",
-    "west": "clockwork:block/accumulator_side",
-    "up": "clockwork:block/accumulator_top",
-    "down": "clockwork:block/accumulator_side"
+    "particle": "create:block/brass_casing",
+    "north": "create:block/brass_gearbox",
+    "south": "create:block/brass_gearbox",
+    "east": "create:block/brass_casing",
+    "west": "create:block/brass_casing",
+    "up": "create:block/brass_casing",
+    "down": "create:block/brass_casing"
   }
 }
