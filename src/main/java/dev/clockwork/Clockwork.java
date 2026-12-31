@@ -2,6 +2,7 @@ package dev.clockwork;
 
 import com.mojang.serialization.Codec;
 import com.simibubi.create.api.stress.BlockStressValues;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -56,6 +57,23 @@ public class Clockwork {
             () -> new BootsItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<MagnetItem> MAGNET = ITEMS.register("magnet",
             () -> new MagnetItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<SawAxeItem> SAW_AXE = ITEMS.register("saw_axe",
+            () -> new SawAxeItem(new Item.Properties()));
+    public static final DeferredItem<ScytheItem> SCYTHE = ITEMS.register("scythe",
+            () -> new ScytheItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<HookItem> HOOK = ITEMS.register("hook",
+            () -> new HookItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<GogglesItem> GOGGLES = ITEMS.register("goggles",
+            () -> new GogglesItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<WrenchItem> WRENCH = ITEMS.register("repair_wrench",
+            () -> new WrenchItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<WatchItem> WATCH = ITEMS.register("recall_watch",
+            () -> new WatchItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<PowerCellItem> CELL = ITEMS.register("power_cell",
+            () -> new PowerCellItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<GlobalPos>> HOME =
+            COMPONENTS.register("home", () -> DataComponentType.<GlobalPos>builder()
+                    .persistent(GlobalPos.CODEC).networkSynchronized(GlobalPos.STREAM_CODEC).build());
     public static final DeferredItem<Item> COG = ITEMS.registerSimpleItem("clockwork_cog");
     public static final DeferredItem<Item> MECHANISM = ITEMS.registerSimpleItem("clockwork_mechanism");
 
@@ -84,7 +102,8 @@ public class Clockwork {
                     out.accept(ACCUMULATOR_ITEM.get());
                     out.accept(COG.get());
                     out.accept(MECHANISM.get());
-                    for (var item : List.of(SPRING, BRASS_SPRING, JETPACK, DRILL, BOOTS, MAGNET)) {
+                    for (var item : List.of(SPRING, BRASS_SPRING, CELL, JETPACK, DRILL, SAW_AXE, SCYTHE, HOOK,
+                            GOGGLES, BOOTS, MAGNET, WRENCH, WATCH)) {
                         out.accept(item.get());
                         ItemStack full = new ItemStack(item.get());
                         Charged.set(full, ((Charged) item.get()).capacity());

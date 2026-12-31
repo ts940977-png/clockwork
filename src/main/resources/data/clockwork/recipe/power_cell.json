@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BMB",
+    "PPP",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "M": {
+      "item": "clockwork:clockwork_mechanism"
+    },
+    "P": {
+      "item": "clockwork:brass_spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:power_cell",
+    "count": 1
+  }
+}

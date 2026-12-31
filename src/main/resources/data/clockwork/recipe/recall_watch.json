@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " B ",
+    "BEB",
+    " M "
+  ],
+  "key": {
+    "B": {
+      "item": "create:brass_ingot"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "M": {
+      "item": "clockwork:clockwork_mechanism"
+    }
+  },
+  "result": {
+    "id": "clockwork:recall_watch",
+    "count": 1
+  }
+}

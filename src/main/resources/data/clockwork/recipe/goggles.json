@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CMC",
+    "G G"
+  ],
+  "key": {
+    "C": {
+      "item": "clockwork:clockwork_cog"
+    },
+    "M": {
+      "item": "clockwork:clockwork_mechanism"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "id": "clockwork:goggles",
+    "count": 1
+  }
+}

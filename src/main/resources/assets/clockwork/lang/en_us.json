@@ -17,5 +17,20 @@
   "item.clockwork.clockwork_mechanism": "Clockwork Mechanism",
   "block.clockwork.accumulator": "Spring Accumulator",
   "block.clockwork.accumulator.energy": "Energy: %s / %s",
-  "itemGroup.clockwork": "Clockwork Workshop"
+  "itemGroup.clockwork": "Clockwork Workshop",
+  "item.clockwork.saw_axe": "Saw Axe",
+  "item.clockwork.saw_axe.desc": "Fells whole trees. Sneak: one log",
+  "item.clockwork.scythe": "Clockwork Scythe",
+  "item.clockwork.scythe.desc": "Right-click: harvest and replant 5x5",
+  "item.clockwork.hook": "Spring Hook",
+  "item.clockwork.hook.desc": "Right-click a block to pull yourself",
+  "item.clockwork.goggles": "Clockwork Goggles",
+  "item.clockwork.goggles.desc": "Night vision while worn",
+  "item.clockwork.repair_wrench": "Repair Wrench",
+  "item.clockwork.repair_wrench.desc": "Right-click: repairs the other hand item",
+  "item.clockwork.recall_watch": "Recall Watch",
+  "item.clockwork.recall_watch.desc": "Sneak-use: save spot. Use: return",
+  "item.clockwork.power_cell": "Power Cell",
+  "item.clockwork.power_cell.desc": "Charges items in your inventory",
+  "item.clockwork.recall_watch.saved": "Location saved"
 }

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    " M ",
+    " P "
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "clockwork:clockwork_mechanism"
+    },
+    "P": {
+      "item": "clockwork:brass_spring"
+    }
+  },
+  "result": {
+    "id": "clockwork:repair_wrench",
+    "count": 1
+  }
+}

@@ -17,5 +17,20 @@
   "item.clockwork.clockwork_mechanism": "Часовой механизм",
   "block.clockwork.accumulator": "Пружинный аккумулятор",
   "block.clockwork.accumulator.energy": "Энергия: %s / %s",
-  "itemGroup.clockwork": "Заводная мастерская"
+  "itemGroup.clockwork": "Заводная мастерская",
+  "item.clockwork.saw_axe": "Заводная пила-топор",
+  "item.clockwork.saw_axe.desc": "Рубит всё дерево. Shift: одно бревно",
+  "item.clockwork.scythe": "Заводная коса",
+  "item.clockwork.scythe.desc": "ПКМ по грядке: урожай 5х5 с посадкой",
+  "item.clockwork.hook": "Пружинный крюк",
+  "item.clockwork.hook.desc": "ПКМ по блоку: притянуться (до 32 блоков)",
+  "item.clockwork.goggles": "Часовые очки",
+  "item.clockwork.goggles.desc": "Ночное зрение на голове",
+  "item.clockwork.repair_wrench": "Ремонтный ключ",
+  "item.clockwork.repair_wrench.desc": "ПКМ: чинит предмет в другой руке",
+  "item.clockwork.recall_watch": "Часы возврата",
+  "item.clockwork.recall_watch.desc": "Shift+ПКМ: запомнить место. ПКМ: вернуться",
+  "item.clockwork.power_cell": "Карманный аккумулятор",
+  "item.clockwork.power_cell.desc": "Сам заряжает вещи в инвентаре",
+  "item.clockwork.recall_watch.saved": "Место сохранено"
 }
