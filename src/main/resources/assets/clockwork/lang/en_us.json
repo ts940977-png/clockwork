@@ -1,0 +1,5 @@
+{
+  "block.clockwork.winder": "Winder",
+  "item.clockwork.spring": "Wind-up Spring",
+  "item.clockwork.spring.charge": "Charge: %s / %s"
+}

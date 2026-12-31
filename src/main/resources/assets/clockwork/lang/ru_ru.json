@@ -1,0 +1,5 @@
+{
+  "block.clockwork.winder": "Заводной станок",
+  "item.clockwork.spring": "Заводная пружина",
+  "item.clockwork.spring.charge": "Заряд: %s / %s"
+}
