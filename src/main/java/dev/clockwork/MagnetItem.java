@@ -18,13 +18,18 @@ public class MagnetItem extends Item implements Charged {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slot, boolean selected) {
-        if (level.isClientSide || level.getGameTime() % 5 != 0 || !(entity instanceof Player player)) return;
+        if (level.isClientSide || !(entity instanceof Player player)) return;
         if (player.isShiftKeyDown() || player.isSpectator() || Charged.get(stack) == 0) return;
         var items = level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(6),
                 drop -> drop.isAlive() && !drop.hasPickUpDelay());
         if (items.isEmpty()) return;
-        items.forEach(drop -> drop.setPos(player.getX(), player.getY(), player.getZ()));
-        Charged.set(stack, Charged.get(stack) - 1);
+        for (ItemEntity drop : items) {
+            var toPlayer = player.position().add(0, 0.6, 0).subtract(drop.position());
+            double pull = 0.04 + 0.12 / (1 + toPlayer.length());
+            drop.setDeltaMovement(drop.getDeltaMovement().scale(0.9).add(toPlayer.normalize().scale(pull)));
+            drop.hasImpulse = true;
+        }
+        if (level.getGameTime() % 5 == 0) Charged.set(stack, Charged.get(stack) - 1);
     }
 
     @Override
